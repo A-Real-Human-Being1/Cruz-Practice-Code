@@ -45,6 +45,7 @@ import org.wpilib.command2.Commands;
 import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.units.measure.LinearVelocity;
 
 public class RobotContainer {
 
@@ -181,6 +182,8 @@ public class RobotContainer {
     return Commands.print("No autonomous command configured");
   }
 
+
+  //Already exists but i like theese so im keeping it
   public Command followTestPath() throws FileVersionException, IOException, ParseException {
     // Load the path you want to follow using its name in the GUI
     PathPlannerPath testPath = PathPlannerPath.fromPathFile("testPath");
@@ -192,21 +195,16 @@ public class RobotContainer {
    * <p>waypoints is a list of the following format: The rotation component of the pose should be the
    * direction of travel. Do not use holonomic rotation. 
    * List<Waypoint> waypoints = PathPlannerPath.waypointsFromPoses( 
-   * new Pose2d(x, y, rotation),
-   * new Pose2d(x, y, rotation)
+   *   new Pose2d(x, y, rotation),
+   *   new Pose2d(x, y, rotation)
    * );
    *
-   * <p>endRotation should be a rotation2d of your intended ending rotation
-   *
-   * <p>endVelo is ending velocity in meters per second!!!
-   *
-   * @param waypoints
-   * @param endRotation
+   * @param waypoints The waypoints to generate a path between
+   * @param endRotation The rotation at which the robot finishes the path
    * @param endVelo
    * @return
    */
-  public Command makeAndFollowPath(
-      List<Waypoint> waypoints, double endVelo, Rotation2d endRotation) {
+  public Command makeAndFollowPath(List<Waypoint> waypoints, LinearVelocity endVelo, Rotation2d endRotation) {
 
     // Create the path using the waypoints passed in
     PathPlannerPath path =
